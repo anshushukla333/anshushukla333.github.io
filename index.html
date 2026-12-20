@@ -3,74 +3,440 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anshu Shukla | Portfolio</title>
+    <title>Anshu Shukla — Software Engineer | Python Backend & AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-        header { text-align: center; padding: 4rem 1.5rem 2.5rem; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; }
-        header h1 { font-size: 2.5rem; color: #38bdf8; margin-bottom: 0.5rem; }
-        header p { font-size: 1.1rem; color: #94a3b8; max-width: 600px; margin: 0 auto 1.5rem; }
-        .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
-        .badge { background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; }
-        .container { max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; }
-        h2 { font-size: 1.6rem; margin-bottom: 1.5rem; border-left: 4px solid #38bdf8; padding-left: 0.75rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, border-color 0.2s; }
-        .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
-        .card h3 { color: #e2e8f0; margin-bottom: 0.6rem; font-size: 1.2rem; }
-        .card p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.2rem; }
-        .tech { font-size: 0.8rem; color: #7dd3fc; margin-bottom: 1rem; display: block; }
-        .btn { display: inline-block; background: #38bdf8; color: #0f172a; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
-        .btn:hover { background: #0ea5e9; }
-        footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.9rem; border-top: 1px solid #1e293b; margin-top: 4rem; }
-        footer a { color: #38bdf8; text-decoration: none; }
+        :root {
+            --bg: #090d16;
+            --surface: rgba(17, 24, 39, 0.72);
+            --border: rgba(148, 163, 184, 0.14);
+            --border-hover: rgba(56, 189, 248, 0.55);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --green: #34d399;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.12), transparent 38%),
+                radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.12), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.06), transparent 40%);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            background: rgba(9, 13, 22, 0.75);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+
+        /* Hero */
+        .hero {
+            padding: 5.5rem 0 4rem;
+            max-width: 780px;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: var(--green);
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.2rem;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.12rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin-bottom: 2rem;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.78rem 1.6rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.32);
+        }
+        .btn-secondary {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.78rem 1.6rem;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Section Headings */
+        section { padding: 3.2rem 0; }
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        /* Stack / Focus Pills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+        }
+        .skill-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem;
+            backdrop-filter: blur(10px);
+        }
+        .skill-box h3 {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            padding: 0.28rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+        }
+        .card-top { margin-bottom: 1.5rem; }
+        .card-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            display: inline-block;
+            margin-bottom: 0.65rem;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: var(--text);
+        }
+        .card p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        .repo-link {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s, gap 0.2s;
+        }
+        .repo-link:hover { color: var(--accent); gap: 0.65rem; }
+
+        /* Currently Learning Strip */
+        .focus-banner {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .focus-banner h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+        .focus-banner p { color: var(--muted); font-size: 0.95rem; max-width: 650px; }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--accent); }
+
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .hero { padding: 3.5rem 0 2.5rem; }
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Anshu Shukla</h1>
-        <p>Senior Software Engineer specializing in Python, Odoo ERP customization, and OOP Architecture.</p>
-        <div class="badges">
-            <span class="badge">Python 3.12+</span>
-            <span class="badge">Odoo ERP</span>
-            <span class="badge">XML / XPath</span>
-            <span class="badge">OOP & DSA</span>
-            <span class="badge">Linux</span>
-        </div>
-    </header>
-
-    <div class="container">
-        <h2>Projects & Assignments</h2>
-        <div class="grid">
-            <!-- Project 1 -->
-            <div class="card">
-                <h3>Library Management System</h3>
-                <span class="tech">Python 3.12+ • OOP • ABC</span>
-                <p>Campus library system implementing abstract base classes, inheritance, encapsulation, and polymorphism using only the Python standard library.</p>
-                <a href="https://github.com/anshushukla333/library-manager" target="_blank" class="btn">View Repository</a>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="card">
-                <h3>Odoo Custom Modules</h3>
-                <span class="tech">Odoo ERP • Python • XML</span>
-                <p>Custom Odoo modules featuring XML XPath view inheritance, inventory procurement rules, and workflow customizations.</p>
-                <a href="https://github.com/anshushukla333/odoo-custom-modules" target="_blank" class="btn">View Repository</a>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="card">
-                <h3>Python DSA & Assignments</h3>
-                <span class="tech">Python • Algorithms • Problem Solving</span>
-                <p>Collection of coding assignments and algorithmic solutions (Two Pointers, Hashing, Sorting) with clean documentation.</p>
-                <a href="https://github.com/anshushukla333/python-assignments" target="_blank" class="btn">View Repository</a>
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo"><span>&lt;</span>anshu.shukla<span>/&gt;</span></a>
+            <div class="nav-links">
+                <a href="#skills">Stack</a>
+                <a href="#projects">Projects</a>
+                <a href="#focus">Focus</a>
+                <a href="https://github.com/anshushukla333" target="_blank">GitHub ↗</a>
             </div>
         </div>
-    </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                Open to Product-Based Backend & AI Engineering Roles
+            </div>
+            <h1>Building scalable <span class="gradient-text">Python backends</span> & AI-first systems.</h1>
+            <p>
+                I'm <strong>Anshu Shukla</strong>, a Software Engineer focused on clean backend architecture,
+                object-oriented design, data structures & algorithms, and modern AI-native software engineering.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary">Explore Projects</a>
+                <a href="https://github.com/anshushukla333" target="_blank" class="btn-secondary">GitHub Profile</a>
+            </div>
+        </header>
+
+        <!-- Tech Stack -->
+        <section id="skills">
+            <div class="section-label">// Capabilities</div>
+            <h2 class="section-title">Engineering Stack</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Backend & Languages</h3>
+                    <div class="tags">
+                        <span class="tag">Python 3.12+</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">OOP</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>AI & Modern Workflows</h3>
+                    <div class="tags">
+                        <span class="tag">AI-First Dev</span>
+                        <span class="tag">LLM Workflows</span>
+                        <span class="tag">Prompt Eng</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Core CS & Problem Solving</h3>
+                    <div class="tags">
+                        <span class="tag">DSA</span>
+                        <span class="tag">Time/Space Opt</span>
+                        <span class="tag">System Design</span>
+                        <span class="tag">Clean Code</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Tools & Environment</h3>
+                    <div class="tags">
+                        <span class="tag">Git & GitHub</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">Debugging</span>
+                        <span class="tag">CLI Tooling</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects & Assignments -->
+        <section id="projects">
+            <div class="section-label">// Work & Submissions</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+
+                <div class="card">
+                    <div class="card-top">
+                        <span class="card-tag">Python 3.12+ • OOP Architecture</span>
+                        <h3>Library Management System</h3>
+                        <p>Modular campus library engine built with standard library Python implementing abstract base classes, inheritance, encapsulation, and polymorphic fee calculation.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://github.com/anshushukla333/library-manager" target="_blank" class="repo-link">View Repository →</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <span class="card-tag">Algorithms • Problem Solving</span>
+                        <h3>Python DSA & Assignments</h3>
+                        <p>Curated repository of optimal Python solutions covering Two Pointers, Hashing, Sliding Window, and Sorting with complexity analysis.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://github.com/anshushukla333/python-assignments" target="_blank" class="repo-link">View Repository →</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <span class="card-tag">AI Engineering • Airtribe Cohort</span>
+                        <h3>AI-First Engineering Lab</h3>
+                        <p>Hands-on assignments, prototypes, and backend experiments from Airtribe's AI-First Software Engineering cohort focusing on real-world system building.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://github.com/anshushukla333/ai-engineering-lab" target="_blank" class="repo-link">View Repository →</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Focus / Airtribe -->
+        <section id="focus">
+            <div class="focus-banner">
+                <div>
+                    <h3>Currently leveling up in Airtribe's AI-First Software Engineering Cohort</h3>
+                    <p>
+                        Sharpening Python backend engineering, algorithmic problem solving, and AI-powered application design to build production-grade systems for product teams.
+                    </p>
+                </div>
+                <a href="https://github.com/anshushukla333" target="_blank" class="btn-secondary">Follow Progress ↗</a>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>Built by Anshu Shukla • <a href="https://github.com/anshushukla333" target="_blank">GitHub Profile</a></p>
+        <div class="container footer-inner">
+            <p>© 2026 Anshu Shukla. Built for speed & clarity.</p>
+            <div class="footer-links">
+                <a href="https://github.com/anshushukla333" target="_blank">GitHub</a>
+                <a href="#projects">Projects</a>
+            </div>
+        </div>
     </footer>
 
 </body>
