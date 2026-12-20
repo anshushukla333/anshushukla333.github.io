@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Integrations — Anshu Shukla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090d16;
+            --surface: rgba(17, 24, 39, 0.72);
+            --border: rgba(148, 163, 184, 0.14);
+            --border-hover: rgba(56, 189, 248, 0.55);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.12), transparent 40%);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+            background: rgba(9, 13, 22, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back-btn:hover { color: var(--accent); }
+
+        header { padding: 4.5rem 0 2.5rem; max-width: 720px; }
+        .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+        header h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+        header p { color: var(--muted); font-size: 1.05rem; }
+
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1.2rem;
+            border-left: 3px solid var(--accent);
+            padding-left: 0.75rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+        }
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+        .card h3 { font-size: 1.12rem; margin-bottom: 0.5rem; color: var(--text); }
+        .card p { font-size: 0.9rem; color: var(--muted); }
+
+        footer {
+            margin-top: 4.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <a href="index.html" class="logo"><span>&lt;</span>anshu.shukla<span>/&gt;</span></a>
+            <a href="index.html" class="back-btn">← Back to Portfolio</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header>
+            <div class="label">// Production Integrations</div>
+            <h1>API Integrations & Connectors</h1>
+            <p>
+                A curated list of third-party REST APIs, webhooks, and enterprise connectors architected and deployed in production across e-commerce, logistics, tax automation, CRM, and cloud workflows.
+            </p>
+        </header>
+
+        <h2 class="category-title">E-Commerce & CRM</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">E-Commerce Sync</span>
+                <h3>Odoo – Magento API</h3>
+                <p>Bi-directional synchronization for products, inventory levels, customer records, orders, and fulfillment statuses.</p>
+            </div>
+            <div class="card">
+                <span class="tag">CRM Automation</span>
+                <h3>Odoo – HubSpot API</h3>
+                <p>Automated lead, contact, and deal pipeline syncing between HubSpot CRM and enterprise ERP backends.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Bespoke Architecture</span>
+                <h3>Custom REST APIs</h3>
+                <p>Designed and built secure custom REST endpoints and webhooks for internal tools and third-party partner integrations.</p>
+            </div>
+        </div>
+
+        <h2 class="category-title">Shipping & Logistics</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">Freight Logistics</span>
+                <h3>FreightPOP API</h3>
+                <p>Automated freight rate shopping, shipment booking, BOL generation, and carrier tracking updates.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Parcel Fulfillment</span>
+                <h3>ShipStation API</h3>
+                <p>Real-time order import, shipping label generation, multi-carrier tracking sync, and dispatch workflows.</p>
+            </div>
+        </div>
+
+        <h2 class="category-title">Tax Compliance</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">Tax Engine</span>
+                <h3>Avalara AvaTax API</h3>
+                <p>Real-time sales tax calculation, address validation, and automated tax compliance reporting for invoices and orders.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Sales Tax</span>
+                <h3>TaxCloud API</h3>
+                <p>Automated multi-state sales tax lookup, exemption handling, and transaction verification at checkout and invoicing.</p>
+            </div>
+        </div>
+
+        <h2 class="category-title">Cloud & Productivity</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">Cloud Storage</span>
+                <h3>Dropbox API</h3>
+                <p>Automated document uploads, folder structuring, backup syncing, and secure shareable link generation.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Scheduling</span>
+                <h3>Google Calendar API</h3>
+                <p>OAuth-based two-way event creation, availability sync, and automated meeting reminders within backend workflows.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Anshu Shukla • <a href="index.html">Back to Home</a> • <a href="https://github.com/anshushukla333" target="_blank">GitHub</a></p>
+    </footer>
+
+</body>
+</html>
